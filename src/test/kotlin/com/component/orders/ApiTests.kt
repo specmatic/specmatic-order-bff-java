@@ -2,7 +2,7 @@ package com.component.orders
 
 import com.fasterxml.jackson.databind.ObjectMapper
 import io.specmatic.async.constants.AsyncProtocol
-import io.specmatic.enterprise.async.VersionInfo as SpecmaticKafkaVersionInfo
+import io.specmatic.enterprise.core.VersionInfo as SpecmaticEnterpriseVersionInfo
 import io.specmatic.async.mock.AsyncMock
 import io.specmatic.specmatic.core.VersionInfo as SpecmaticCoreVersionInfo
 import io.specmatic.stub.ContractStub
@@ -30,7 +30,7 @@ class ApiTests {
         @JvmStatic
         fun setUp() {
             println("Using specmatic - ${SpecmaticCoreVersionInfo.describe()}")
-            println("Using specmatic kafka - ${SpecmaticKafkaVersionInfo.describe()}")
+            println("Using specmatic enterprise - ${SpecmaticEnterpriseVersionInfo.describe()}")
             // Start Specmatic Http Stub
             httpStub = createStub("localhost", STUB_PORT, strict = true)
 
