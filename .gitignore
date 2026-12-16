@@ -4,12 +4,8 @@ target/*
 build/*
 .idea/*
 .gradle/*
-.qontract
 js/node_modules
 /kafka-logs/
-/.specmatic/
 .vscode/*
 bin/*
-build/reports/specmatic/
-/recordings_backup/
 .java-version

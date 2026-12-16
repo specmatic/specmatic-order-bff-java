@@ -7,7 +7,6 @@ plugins {
 }
 
 repositories {
-    maven { url = uri("https://repo.specmatic.io/releases") }
     mavenCentral()
     mavenLocal()
 }
@@ -29,15 +28,9 @@ dependencies {
     }
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.9.1'
 
-    testImplementation("io.specmatic.enterprise:executable:$specmaticEnterpriseVersion") {
-        exclude group: 'org.springframework.boot', module: 'spring-boot-starter-data-jpa'
-        exclude group: 'org.springframework.boot', module: 'spring-boot-starter-jdbc'
-    }
-
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation('org.assertj:assertj-core:3.27.7', 'org.junit.jupiter:junit-jupiter-api:5.14.5')
     testImplementation 'org.junit.jupiter:junit-jupiter:5.14.5'
-    testImplementation "org.testcontainers:junit-jupiter:1.21.4"
 }
 
 test {
@@ -60,7 +53,7 @@ test {
 
 }
 
-group = 'io.specmatic.sample'
+group = 'com.component'
 version = '1.0-SNAPSHOT'
 
 tasks.register('dockerBuild', Exec) {
@@ -68,7 +61,7 @@ tasks.register('dockerBuild', Exec) {
     description = 'Assembles the jar, and builds the Docker image'
     workingDir projectDir
     dependsOn('assemble')
-    commandLine 'docker', 'build', '-t', 'specmatic/specmatic-order-bff-java:latest', '.'
+    commandLine 'docker', 'build', '-t', 'order-bff-java:latest', '.'
 }
 
 bootJar {

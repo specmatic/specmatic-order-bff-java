@@ -9,6 +9,6 @@ WORKDIR /app
 
 EXPOSE 8080
 
-COPY build/libs/specmatic-order-bff-java-all.jar /app/order-bff.jar
+COPY build/libs/order-bff-java-all.jar /app/order-bff.jar
 
 CMD java -jar order-bff.jar
