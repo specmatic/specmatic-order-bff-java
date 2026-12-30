@@ -1,0 +1,13 @@
+{
+  "name": "Retry later when the Order API times out",
+  "http-request": {
+    "method": "GET",
+    "path": "/findAvailableProducts",
+    "query": { "type": "gadget", "from-date": "2025-02-01", "to-date": "2025-02-28" },
+    "headers": { "pageSize": "10" }
+  },
+  "http-response": {
+    "status": 429,
+    "headers": { "Retry-After": "2" }
+  }
+}

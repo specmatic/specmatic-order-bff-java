@@ -1,0 +1,28 @@
+{
+  "name": "Monitor 1, which exists because the fixture creates an accepted order",
+  "before": [
+    {
+      "type": "http",
+      "http-request": {
+        "baseUrl": "${PROVIDER_URL:http://localhost:8080}",
+        "method": "POST",
+        "path": "/orders",
+        "headers": { "Content-Type": "application/json" },
+        "body": { "productid": 503, "count": 2 }
+      },
+      "http-response": {
+        "status": 202,
+        "headers": { "Link": "(string)" }
+      }
+    }
+  ],
+  "http-request": { "method": "GET", "path": "/monitor/1" },
+  "http-response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "body": {
+      "request": { "method": "POST", "body": {}, "headers": [] },
+      "response": { "statusCode": 201, "body": {}, "headers": [] }
+    }
+  }
+}

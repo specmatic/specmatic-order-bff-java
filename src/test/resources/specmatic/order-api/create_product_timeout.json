@@ -1,0 +1,15 @@
+{
+  "transient": true,
+  "delay-in-milliseconds": 1500,
+  "http-request": {
+    "method": "POST",
+    "path": "/products",
+    "headers": { "Content-Type": "application/json", "Idempotency-Key": "(uuid)" },
+    "body": { "name": "Slow product", "type": "$match(dataType: ProductType, value: each, times: 1)", "inventory": "$match(dataType: ProductInventory, value: each, times: 1)" }
+  },
+  "http-response": {
+    "status": 201,
+    "headers": { "Content-Type": "application/json" },
+    "body": { "id": 501 }
+  }
+}

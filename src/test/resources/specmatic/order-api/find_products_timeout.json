@@ -1,0 +1,17 @@
+{
+  "transient": true,
+  "delay-in-milliseconds": 1500,
+  "http-request": {
+    "method": "GET",
+    "path": "/products",
+    "query": { "type": "gadget", "from-date": "2025-02-01", "to-date": "2025-02-28" },
+    "headers": { "pageSize": "(integer)" }
+  },
+  "http-response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "body": [
+      { "id": 2, "name": "Slow search result", "type": "gadget", "inventory": 5, "createdOn": "2025-02-14" }
+    ]
+  }
+}

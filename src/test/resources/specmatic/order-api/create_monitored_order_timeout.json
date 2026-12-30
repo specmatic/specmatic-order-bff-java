@@ -1,0 +1,15 @@
+{
+  "transient": true,
+  "delay-in-milliseconds": 1500,
+  "http-request": {
+    "method": "POST",
+    "path": "/orders",
+    "headers": { "Content-Type": "application/json", "Idempotency-Key": "(uuid)" },
+    "body": { "productid": 503, "count": 2 }
+  },
+  "http-response": {
+    "status": 201,
+    "headers": { "Content-Type": "application/json" },
+    "body": { "id": 503 }
+  }
+}
