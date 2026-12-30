@@ -1,0 +1,21 @@
+{
+  "name": "Order API times out while creating a product",
+  "http-request": {
+    "method": "POST",
+    "path": "/products",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "name": "Slow Phone",
+      "type": "gadget",
+      "inventory": 10
+    }
+  },
+  "http-response": {
+    "status": 202,
+    "headers": {
+      "Link": "$match(pattern: </monitor/[0-9]+>;rel=related;title=monitor)"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+---
+version: 3
+systemUnderTest:
+  service:
+    $ref: "#/components/services/systemUnderTest"
+    runOptions:
+      $ref: "#/components/runOptions/systemUnderTest"
+dependencies:
+  services:
+  - service:
+      $ref: "#/components/services/orderApi"
+      runOptions:
+        $ref: "#/components/runOptions/orderApiMock"
+  - service:
+      $ref: "#/components/services/kafka"
+      runOptions:
+        $ref: "#/components/runOptions/kafkaMock"
+specmatic:
+  governance:
+    report:
+      formats:
+      - "html"
+      - "ctrf"
+      outputDirectory: "./build/reports/specmatic"
+  settings:
+    test:
+      schemaResiliencyTests: "all"
+      maxTestRequestCombinations: 10
+components:
+  sources:
+    local:
+      filesystem:
+        directory: "."
+  services:
+    systemUnderTest:
+      definitions:
+      - definition:
+          source:
+            $ref: "#/components/sources/local"
+          specs:
+          - "specs/product_search_bff_v6.yaml"
+    orderApi:
+      definitions:
+      - definition:
+          source:
+            $ref: "#/components/sources/local"
+          specs:
+          - spec:
+              id: "orderApi"
+              path: "specs/api_order_v5.yaml"
+    kafka:
+      definitions:
+      - definition:
+          source:
+            $ref: "#/components/sources/local"
+          specs:
+          - "specs/kafka.yaml"
+  runOptions:
+    systemUnderTest:
+      openapi:
+        type: "test"
+        baseUrl: "{PROVIDER_URL:http://localhost:8080}"
+    orderApiMock:
+      openapi:
+        type: "mock"
+        specs:
+        - spec:
+            id: "orderApi"
+            baseUrl: "{ORDER_API_URL:http://localhost:8090}"
+    kafkaMock:
+      asyncapi:
+        type: "mock"
+        servers:
+        - host: "{KAFKA_BROKER:localhost:9092}"
+          protocol: "kafka"
+          type: "in-memory"

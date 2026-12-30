@@ -1,0 +1,30 @@
+{
+  "name": "List book products",
+  "http-request": {
+    "method": "GET",
+    "path": "/products",
+    "query": {
+      "type": "book",
+      "from-date": "(FROM:date)",
+      "to-date": "(date)"
+    },
+    "headers": {
+      "pageSize": "(integer)"
+    }
+  },
+  "http-response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": [
+      {
+        "id": 1,
+        "name": "Sample book",
+        "type": "book",
+        "inventory": 10,
+        "createdOn": "$(FROM)"
+      }
+    ]
+  }
+}

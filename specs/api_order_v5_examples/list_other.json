@@ -1,0 +1,30 @@
+{
+  "name": "List other products",
+  "http-request": {
+    "method": "GET",
+    "path": "/products",
+    "query": {
+      "type": "other",
+      "from-date": "(FROM:date)",
+      "to-date": "(date)"
+    },
+    "headers": {
+      "pageSize": "(integer)"
+    }
+  },
+  "http-response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": [
+      {
+        "id": 4,
+        "name": "Sample other",
+        "type": "other",
+        "inventory": 10,
+        "createdOn": "$(FROM)"
+      }
+    ]
+  }
+}

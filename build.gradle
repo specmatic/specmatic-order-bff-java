@@ -39,6 +39,8 @@ test {
     useJUnitPlatform {
         includeEngines("junit-jupiter")
     }
+    // ContractTest reads these, so rerun the tests when they change.
+    inputs.files('specmatic.yaml', fileTree('specs')).withPathSensitivity(PathSensitivity.RELATIVE)
     testLogging.showStandardStreams = true
 
     afterSuite { desc, result ->

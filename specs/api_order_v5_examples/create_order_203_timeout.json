@@ -1,0 +1,27 @@
+{
+  "name": "Creating an order for product 203 times out",
+  "transient": true,
+  "delay-in-milliseconds": 1500,
+  "http-request": {
+    "method": "POST",
+    "path": "/orders",
+    "headers": {
+      "Content-Type": "application/json",
+      "Idempotency-Key": "(uuid)",
+      "Authenticate": "(string)"
+    },
+    "body": {
+      "productid": 203,
+      "count": 2
+    }
+  },
+  "http-response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "id": 10
+    }
+  }
+}

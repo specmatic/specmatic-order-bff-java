@@ -1,0 +1,18 @@
+{
+  "name": "Create order with a text body",
+  "http-request": {
+    "method": "POST",
+    "path": "/orders",
+    "headers": {
+      "Content-Type": "text/plain"
+    },
+    "body": "not JSON"
+  },
+  "http-response": {
+    "status": 415,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {}
+  }
+}

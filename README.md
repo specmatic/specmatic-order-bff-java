@@ -28,3 +28,25 @@ On Windows, use `gradlew`. The service listens on port 8080.
 ```shell
 ./gradlew build
 ```
+
+The tests need Docker.
+
+## Contract tests and linting
+
+[Specmatic](https://docs.specmatic.io) tests this service against its OpenAPI spec as part of `./gradlew build`. It runs in a container and mocks the Order API and Kafka from their specs. To run only the contract tests:
+
+```shell
+./gradlew test --tests '*ContractTest'
+```
+
+To lint the OpenAPI specs:
+
+```shell
+./scripts/lint-specs.sh
+```
+
+* Settings are in [specmatic.yaml](specmatic.yaml) and [specmatic-linter.yaml](specmatic-linter.yaml).
+* Test requests are in `specs/product_search_bff_v6_examples`, and Order API mock responses are in `specs/api_order_v5_examples`.
+* HTML reports are in `build/reports/specmatic`: `test/html`, `stub/html`, `async/stub/html` and `lint/openapi/html`.
+* In CI, contract test failures fail the build and lint violations don't.
+* The suite is capped with `maxTestRequestCombinations` to fit Specmatic's trial license. With a license, put it in `~/.specmatic` locally and in a `SPECMATIC_LICENSE_CONTENT` secret in CI, then remove the cap.

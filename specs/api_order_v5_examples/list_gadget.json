@@ -1,0 +1,30 @@
+{
+  "name": "List gadget products",
+  "http-request": {
+    "method": "GET",
+    "path": "/products",
+    "query": {
+      "type": "gadget",
+      "from-date": "(FROM:date)",
+      "to-date": "(date)"
+    },
+    "headers": {
+      "pageSize": "(integer)"
+    }
+  },
+  "http-response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": [
+      {
+        "id": 3,
+        "name": "Sample gadget",
+        "type": "gadget",
+        "inventory": 10,
+        "createdOn": "$(FROM)"
+      }
+    ]
+  }
+}

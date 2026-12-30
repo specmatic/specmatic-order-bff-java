@@ -4,5 +4,21 @@ stages:
 build:
   stage: build
   image: amazoncorretto:17.0.21-alpine
+  services:
+    # Runs Docker next to the job, and needs a runner that allows privileged containers. Only this job can reach it, so it
+    # doesn't use TLS.
+    - name: docker:29-dind
+      command: ["--tls=false"]
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  before_script:
+    - apk add --no-cache bash docker-cli
   script:
+    # Report violations without failing the build. Don't use `allow_failure`, which would also ignore failing tests.
+    - ./scripts/lint-specs.sh || echo "Lint exited with status $?. See the report."
     - ./gradlew build
+  artifacts:
+    when: always
+    paths:
+      - build/reports/specmatic/

@@ -1,0 +1,45 @@
+{
+  "name": "Monitor of an order that was created on retry",
+  "http-request": {
+    "method": "GET",
+    "path": "/monitor/1"
+  },
+  "http-response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "request": {
+        "method": "POST",
+        "body": {},
+        "headers": []
+      },
+      "response": {
+        "statusCode": 201,
+        "body": {},
+        "headers": []
+      }
+    }
+  },
+  "before": [
+    {
+      "type": "http",
+      "http-request": {
+        "baseUrl": "${PROVIDER_URL:http://localhost:8080}",
+        "method": "POST",
+        "path": "/orders",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "productid": 203,
+          "count": 2
+        }
+      },
+      "http-response": {
+        "status": 202
+      }
+    }
+  ]
+}

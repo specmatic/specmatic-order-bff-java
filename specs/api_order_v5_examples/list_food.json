@@ -1,0 +1,30 @@
+{
+  "name": "List food products",
+  "http-request": {
+    "method": "GET",
+    "path": "/products",
+    "query": {
+      "type": "food",
+      "from-date": "(FROM:date)",
+      "to-date": "(date)"
+    },
+    "headers": {
+      "pageSize": "(integer)"
+    }
+  },
+  "http-response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": [
+      {
+        "id": 2,
+        "name": "Sample food",
+        "type": "food",
+        "inventory": 10,
+        "createdOn": "$(FROM)"
+      }
+    ]
+  }
+}

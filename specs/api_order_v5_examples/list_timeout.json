@@ -1,0 +1,24 @@
+{
+  "name": "Listing products times out",
+  "transient": true,
+  "delay-in-milliseconds": 1500,
+  "http-request": {
+    "method": "GET",
+    "path": "/products",
+    "query": {
+      "type": "book",
+      "from-date": "(date)",
+      "to-date": "(date)"
+    },
+    "headers": {
+      "pageSize": "29"
+    }
+  },
+  "http-response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": []
+  }
+}

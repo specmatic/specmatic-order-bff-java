@@ -1,0 +1,21 @@
+{
+  "name": "Order API times out while listing products",
+  "http-request": {
+    "method": "GET",
+    "path": "/findAvailableProducts",
+    "query": {
+      "type": "book",
+      "from-date": "2025-01-01",
+      "to-date": "2025-11-28"
+    },
+    "headers": {
+      "pageSize": "29"
+    }
+  },
+  "http-response": {
+    "status": 429,
+    "headers": {
+      "Retry-After": "$match(dataType: integer)"
+    }
+  }
+}

@@ -19,5 +19,18 @@ jobs:
           distribution: 'temurin'
           java-version: 17
 
+      - name: Lint the API specifications
+        continue-on-error: true # Report violations without failing the build
+        run: ./scripts/lint-specs.sh
+
       - name: Build and test
+        env:
+          SPECMATIC_LICENSE_CONTENT: ${{ secrets.SPECMATIC_LICENSE_CONTENT }} # Empty means the trial license
         run: ./gradlew build
+
+      - name: Upload Specmatic reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: specmatic-reports
+          path: build/reports/specmatic/
