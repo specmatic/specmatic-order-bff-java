@@ -1,0 +1,25 @@
+{
+  "name": "FIRST_MONITOR",
+  "http-request": {
+    "method": "GET",
+    "path": "/monitor/1"
+  },
+  "http-response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "request": {
+        "method": "POST",
+        "body": {},
+        "headers": []
+      },
+      "response": {
+        "statusCode": 201,
+        "body": {},
+        "headers": []
+      }
+    }
+  }
+}

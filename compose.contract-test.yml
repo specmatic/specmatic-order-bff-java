@@ -1,0 +1,51 @@
+# Runs the BFF, a Kafka broker and Specmatic together. Start it with scripts/contract-tests.sh.
+name: order-bff-contract-test # Keeps this apart from the developer's own containers
+
+services:
+  app:
+    build: .
+    image: order-bff-java:contract-test
+    environment:
+      ORDER_API_URL: http://suite:9000 # Specmatic mocks the Order API
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      APP_WARMUP_ENABLED: "false" # The warmup calls the Order API before its mock has started
+    healthcheck:
+      test: curl -fsS http://localhost:8080/health
+      interval: 2s
+      retries: 30
+    depends_on:
+      kafka:
+        condition: service_healthy
+
+  kafka:
+    image: apache/kafka:3.8.0
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    healthcheck:
+      test: /opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092
+      interval: 3s
+      timeout: 15s
+      retries: 30
+
+  suite:
+    image: specmatic/enterprise
+    command: run-suite --agent
+    environment:
+      PROVIDER_URL: http://app:8080
+      ORDER_API_MOCK_URL: http://0.0.0.0:9000
+      KAFKA_BROKER: kafka:9092
+      SPECMATIC_LICENSE_CONTENT: # Passed on from CI. Empty on a developer's computer.
+    volumes:
+      - .:/usr/src/app
+      - ~/.specmatic:/root/.specmatic:ro # The user's license, if they have one
+    depends_on:
+      app:
+        condition: service_healthy

@@ -28,3 +28,18 @@ On Windows, use `gradlew`. The service listens on port 8080.
 ```shell
 ./gradlew build
 ```
+
+## Lint and contract tests
+
+Both commands use [Specmatic](https://docs.specmatic.io) and need Docker. The contract tests also need JDK 17 to build the application.
+
+```shell
+./scripts/lint-specs.sh
+./scripts/contract-tests.sh
+```
+
+The contract tests start the BFF and a Kafka broker in Docker Compose, mock the Order API from its spec, and test the BFF against its own spec. Settings are in `specmatic.yaml`, and example data is in `src/test/resources/specmatic`. HTML reports are written to `build/reports/specmatic`.
+
+CI runs both. Contract test failures fail the build, but lint violations are only reported.
+
+The suite is capped to fit Specmatic's trial limit of 200 tests. To run all of it, [get a license](https://docs.specmatic.io/enterprise_onboarding/license_key#user-licenses), put it in `~/.specmatic`, add it to CI as the secret `SPECMATIC_LICENSE_CONTENT`, and remove `maxTestRequestCombinations` from `specmatic.yaml`.

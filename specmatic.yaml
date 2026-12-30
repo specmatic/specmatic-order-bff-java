@@ -1,0 +1,82 @@
+---
+version: 3
+systemUnderTest:
+  service:
+    $ref: "#/components/services/systemUnderTest"
+    runOptions:
+      $ref: "#/components/runOptions/systemUnderTest"
+    data:
+      examples:
+      - directories: ["src/test/resources/specmatic/bff"]
+dependencies:
+  services:
+  - service:
+      $ref: "#/components/services/order-api"
+      runOptions:
+        $ref: "#/components/runOptions/order-apiMock"
+      data:
+        examples:
+        - directories: ["src/test/resources/specmatic/order-api"]
+  - service:
+      $ref: "#/components/services/kafka"
+      runOptions:
+        $ref: "#/components/runOptions/kafkaMock"
+specmatic:
+  governance:
+    report:
+      formats:
+      - "html"
+      - "ctrf"
+      outputDirectory: "./build/reports/specmatic"
+  settings:
+    test:
+      schemaResiliencyTests: "all"
+      maxTestRequestCombinations: 10 # Fits the 200-test trial license
+components:
+  sources:
+    local:
+      filesystem:
+        directory: "."
+  services:
+    systemUnderTest:
+      definitions:
+      - definition:
+          source:
+            $ref: "#/components/sources/local"
+          specs:
+          - "specs/product_search_bff_v6.yaml"
+    order-api:
+      definitions:
+      - definition:
+          source:
+            $ref: "#/components/sources/local"
+          specs:
+          - spec:
+              id: "order-api"
+              path: "specs/api_order_v5.yaml"
+    kafka:
+      definitions:
+      - definition:
+          source:
+            $ref: "#/components/sources/local"
+          specs:
+          - "specs/kafka.yaml"
+  runOptions:
+    systemUnderTest:
+      openapi:
+        type: "test"
+        baseUrl: "{PROVIDER_URL:http://localhost:8080}"
+    order-apiMock:
+      openapi:
+        type: "mock"
+        specs:
+        - spec:
+            id: "order-api"
+            baseUrl: "{ORDER_API_MOCK_URL:http://localhost:8090}"
+    kafkaMock:
+      asyncapi:
+        type: "mock"
+        servers:
+        - host: "{KAFKA_BROKER:localhost:9092}"
+          protocol: "kafka"
+          type: "external"

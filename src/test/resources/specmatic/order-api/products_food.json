@@ -1,0 +1,29 @@
+{
+  "http-request": {
+    "method": "GET",
+    "path": "/products",
+    "query": {
+      "type": "food",
+      "from-date": "2025-01-01",
+      "to-date": "2025-11-28"
+    },
+    "headers": {
+      "pageSize": "(integer)"
+    }
+  },
+  "http-response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": [
+      {
+        "id": 2,
+        "name": "Olive Oil",
+        "type": "food",
+        "inventory": 100,
+        "createdOn": "2025-06-01"
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "http-request": {
+    "method": "GET",
+    "path": "/products",
+    "query": {
+      "type": "other",
+      "from-date": "2025-01-01",
+      "to-date": "2025-11-28"
+    },
+    "headers": {
+      "pageSize": "(integer)"
+    }
+  },
+  "http-response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": [
+      {
+        "id": 4,
+        "name": "Desk Lamp",
+        "type": "other",
+        "inventory": 100,
+        "createdOn": "2025-06-01"
+      }
+    ]
+  }
+}

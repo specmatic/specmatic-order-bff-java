@@ -1,0 +1,21 @@
+{
+  "name": "PRODUCT_TIMEOUT",
+  "http-request": {
+    "method": "POST",
+    "path": "/products",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "name": "Slow Phone",
+      "type": "gadget",
+      "inventory": 10
+    }
+  },
+  "http-response": {
+    "status": 202,
+    "headers": {
+      "Link": "</monitor/1>;rel=related;title=monitor"
+    }
+  }
+}
